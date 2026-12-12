@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Peltomäki conjectures that for every integer $d>2$, every regular episturmian word $t=t_0t_1\\cdots$ of period $d$, and every integer base $b\\ge 2$, the digit word after the radix point in the base-$b$ expansion of $e=\\exp(1)$ differs from every letter-by-letter relabeling of $t$ by distinct digits.",
+      "id": "universal-domain",
+      "lean_fragment": "  ∀ (d b : ℕ) (hd : 2 < d), 2 ≤ b →\n    ∀ (t : ℕ → Fin d) (letterCycle : Equiv.Perm (Fin d)) (a : ℕ → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a listing $x_0,\\ldots,x_{d-1}$ of the distinct letters of $A$. A regular directive word of period $d$ has the form $\\Delta=x_0^{a_0}x_1^{a_1}\\cdots$, where the sequence of run letters repeats this listing from the start and every run length $a_k$ is a positive integer. Here $x_k$ for $k\\ge d$ denotes $x_{k\\bmod d}$. The run lengths are the partial quotients.",
+      "id": "cyclic-run-letters",
+      "lean_fragment": "      let runLetter : ℕ → Fin d :=\n        fun k => letterCycle ⟨k % d, Nat.mod_lt k (lt_trans (by decide : 0 < 2) hd)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A regular directive word of period $d$ has the form $\\Delta=x_0^{a_0}x_1^{a_1}\\cdots$, where the sequence of run letters repeats this listing from the start and every run length $a_k$ is a positive integer. Here $x_k$ for $k\\ge d$ denotes $x_{k\\bmod d}$. The run lengths are the partial quotients.",
+      "id": "positive-directive-runs",
+      "lean_fragment": "      (∀ k, 0 < a k) →\n      let runStart : ℕ → ℕ :=\n        Nat.rec (motive := fun _ => ℕ) 0 (fun k s => s + a k)\n      let runLetter : ℕ → Fin d :=\n        fun k => letterCycle ⟨k % d, Nat.mod_lt k (lt_trans (by decide : 0 < 2) hd)⟩\n      let isPrefixOf : List (Fin d) → List (Fin d) → Prop :=\n        fun u v => ∃ tailPart : List (Fin d), v = u ++ tailPart\n      let isFactorOf : List (Fin d) → List (Fin d) → Prop :=\n        fun w v => ∃ (beforeFactor afterFactor : List (Fin d)), v = beforeFactor ++ w ++ afterFactor\n      ∀ (directive : ℕ → Fin d) (central : ℕ → List (Fin d)),\n        (∀ k j : ℕ, j < a k → directive (runStart k + j) = runLetter k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Delta=y_0y_1\\cdots$. Starting from the empty word $u_0$, let $u_{k+1}$ be the shortest palindrome having $u_ky_k$ as a prefix. The nested prefixes $u_k$ define the standard episturmian word $c_\\Delta$.",
+      "id": "shortest-palindromic-closure",
+      "lean_fragment": "        central 0 = [] →\n        (∀ k : ℕ,\n          let w := central k ++ [directive k]\n          (central (k + 1)).reverse = central (k + 1) ∧\n            isPrefixOf w (central (k + 1)) ∧\n            (∀ v : List (Fin d), v.reverse = v → isPrefixOf w v →\n              (central (k + 1)).length ≤ v.length)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word $t$ has directive $\\Delta$ if it has exactly the same finite contiguous factors as $c_\\Delta$. It is regular of period $d$ if it has a regular directive word of that period.",
+      "id": "finite-factor-language",
+      "lean_fragment": "        (∀ w : List (Fin d),\n          (∃ i : ℕ, w = List.ofFn (fun j : Fin w.length => t (i + j.val))) ↔\n            ∃ k : ℕ, isFactorOf w (central k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, with $A=\\{0,\\ldots,d-1\\}$ as the alphabet of $t$, prove or disprove that every injection $\\varphi:A\\to\\{0,\\ldots,b-1\\}$ satisfies",
+      "id": "digit-isomorphism",
+      "lean_fragment": "        ∀ relabel : Fin d ↪ Fin b,\n          (tsum (fun n : ℕ => ((relabel (t n)).val : ℝ) / (b : ℝ) ^ (n + 1))) ≠",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n=0}^{\\infty}\\frac{\\varphi(t_n)}{b^{n+1}}\\ne e-\\lfloor e\\rfloor.$$",
+      "id": "fractional-value-exclusion",
+      "lean_fragment": "          (tsum (fun n : ℕ => ((relabel (t n)).val : ℝ) / (b : ℝ) ^ (n + 1))) ≠\n            Real.exp 1 - (Int.floor (Real.exp 1) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-12f14fdc09f2c69a419634f25ec75b6afc04e000",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture using every regular directive and every word having its finite factor language. Each injective digit assignment yields a positional series compared with the fractional part of Euler’s number.",
+      "credit": "Jarkko Peltomäki posed the conjecture and proved the exclusion for period two or when infinitely many partial quotients are at least three. He cites Boris Adamczewski’s work on exponential periods for the irrationality exponent of Euler’s number.",
+      "motivation": "Can the fractional digits of Euler’s number in any integer base have the structure of a regular episturmian word whose directive runs cycle through more than two letters?",
+      "statement": "Peltomäki conjectures that for every integer $d>2$, every regular episturmian word $t=t_0t_1\\cdots$ of period $d$, and every integer base $b\\ge 2$, the digit word after the radix point in the base-$b$ expansion of $e=\\exp(1)$ differs from every letter-by-letter relabeling of $t$ by distinct digits.\n\nEquivalently, with $A=\\{0,\\ldots,d-1\\}$ as the alphabet of $t$, prove or disprove that every injection $\\varphi:A\\to\\{0,\\ldots,b-1\\}$ satisfies\n\n$$\\sum_{n=0}^{\\infty}\\frac{\\varphi(t_n)}{b^{n+1}}\\ne e-\\lfloor e\\rfloor.$$",
+      "title": "Fractional digits of Euler’s number and regular episturmian words of period greater than two"
+    },
+    "zh": {
+      "contribution": "形式化目标遍历所有规则指令词以及具有对应有限因子语言的无限词，将每个单射数字赋值求成位权级数，并与自然常数的小数部分比较。",
+      "credit": "Jarkko Peltomäki 提出这项猜想，并证明周期为二或无穷多个部分商至少为三时的排除结论。他引用 Boris Adamczewski 关于指数周期数的工作来说明自然常数的无理性指数。",
+      "motivation": "自然常数在任一整数进位制下的小数数字词，能否在逐字母重命名后具有游程字母在三个或更多字母之间循环的规则上斯图姆词结构？",
+      "statement": "Peltomäki 猜想，对每个整数 $d>2$、每个周期为 $d$ 的规则上斯图姆词 $t=t_0t_1\\cdots$，以及每个整数基数 $b\\ge 2$，自然常数 $e=\\exp(1)$ 在 $b$ 进制下小数点后的数字词，都不同于将 $t$ 的各字母逐一替换为互异数字所得的词。\n\n等价地，取 $A=\\{0,\\ldots,d-1\\}$ 为 $t$ 的字母表。证明或否证每个单射 $\\varphi:A\\to\\{0,\\ldots,b-1\\}$ 都满足\n\n$$\\sum_{n=0}^{\\infty}\\frac{\\varphi(t_n)}{b^{n+1}}\\ne e-\\lfloor e\\rfloor.$$",
+      "title": "自然常数的小数部分数字词与周期大于二的规则上斯图姆词"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-002537-7744-EulerNumberDigitsExcludeRegularEpisturmianWords",
+  "review_scope": {
+    "boundary_cases": "Period two is covered by the corollary. Smaller bases may have too few digits for an embedding. The first digit may be zero and a run may have unit length.",
+    "correspondence": {
+      "conclusion": "No injective digit assignment to the word gives a positional value equal to the fractional part of Euler’s number, for any permitted period and base.",
+      "correspondence": "The infinite words, central prefixes and runs are indexed from zero. Finite ordinals number the period letters. Injections preserve equality and difference of letters, and the convergent positional sum gives the fractional value.",
+      "definitions": "Section Three gives shortest right palindromic closure, equality of factor languages, and the run encoding. Definition Three dot Four gives the purely periodic order of the distinct run letters. Definition Seven dot Two gives the positional value of a digit stream.",
+      "hypotheses": "The period exceeds two, the base is at least two, and the word has a regular directive of the nominated period. All positive run lengths and all compatible words are represented.",
+      "reviewer": "site-review-Qj3vU2PFxg-JVvyYcTOxFKUfJNImEfcZ4VMfcwwzczA",
+      "scope": "The conjecture fixes Euler’s number and allows all regular directives of period greater than two. The paper addresses badly approximable numbers and bounds on irrationality exponents in separate passages.",
+      "source_statement": "The first sentence following Corollary Seven dot Nine conjectures that the digit-word exclusion holds for every regular episturmian word of period greater than two. The corollary supplies the comparison with Euler’s number and the universal quantifier on integer bases."
+    },
+    "dependencies": "The target imports Mathlib for lists, finite ordinals, embeddings, exponential, floor and infinite series. The source correspondence uses the paper’s definitions and uniqueness of an irrational positional expansion.",
+    "domains": "Periods and bases are natural numbers under positive lower bounds. Finite ordinals give letters and digits, finite lists give factors and central prefixes, and positional values are real numbers.",
+    "nonvacuity": "Positive run lengths and a permutation define a directive stream whose standard word supplies a compatible word. Every base at least as large as the period admits digit embeddings.",
+    "preparer": "site-publication-12f14fdc09f2c69a419634f25ec75b6afc04e000",
+    "reviewer": "site-review-Qj3vU2PFxg-JVvyYcTOxFKUfJNImEfcZ4VMfcwwzczA",
+    "source_sha256": "0cc878fb084f292b25bfc74d412d23b4f9b1cedb793527ac04cb017db632bc8d",
+    "target_digest": "7babd9099cdc4153d09336618371e93d4fd870336f3e3c0cc0fa8a28073d27ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Section Seven, page forty-five, first sentence immediately after Corollary Seven dot Nine",
+    "path": "README.md",
+    "prior_credit": "Jarkko Peltomäki posed the conjecture and proved the exclusion for period two or when infinitely many partial quotients are at least three. His argument uses the irrationality exponent of Euler’s number, which he cites from the proof of Corollary Two in Boris Adamczewski’s work on integer-base expansions of exponential periods.",
+    "revision": "12f14fdc09f2c69a419634f25ec75b6afc04e000",
+    "sha256": "0cc878fb084f292b25bfc74d412d23b4f9b1cedb793527ac04cb017db632bc8d"
+  },
+  "source_digest": "0cc878fb084f292b25bfc74d412d23b4f9b1cedb793527ac04cb017db632bc8d",
+  "sources": {
+    "README.md": {
+      "sha256": "0cc878fb084f292b25bfc74d412d23b4f9b1cedb793527ac04cb017db632bc8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d b : ℕ) (hd : 2 < d), 2 ≤ b →\n    ∀ (t : ℕ → Fin d) (letterCycle : Equiv.Perm (Fin d)) (a : ℕ → ℕ),\n      (∀ k, 0 < a k) →\n      let runStart : ℕ → ℕ :=\n        Nat.rec (motive := fun _ => ℕ) 0 (fun k s => s + a k)\n      let runLetter : ℕ → Fin d :=\n        fun k => letterCycle ⟨k % d, Nat.mod_lt k (lt_trans (by decide : 0 < 2) hd)⟩\n      let isPrefixOf : List (Fin d) → List (Fin d) → Prop :=\n        fun u v => ∃ tailPart : List (Fin d), v = u ++ tailPart\n      let isFactorOf : List (Fin d) → List (Fin d) → Prop :=\n        fun w v => ∃ (beforeFactor afterFactor : List (Fin d)), v = beforeFactor ++ w ++ afterFactor\n      ∀ (directive : ℕ → Fin d) (central : ℕ → List (Fin d)),\n        (∀ k j : ℕ, j < a k → directive (runStart k + j) = runLetter k) →\n        central 0 = [] →\n        (∀ k : ℕ,\n          let w := central k ++ [directive k]\n          (central (k + 1)).reverse = central (k + 1) ∧\n            isPrefixOf w (central (k + 1)) ∧\n            (∀ v : List (Fin d), v.reverse = v → isPrefixOf w v →\n              (central (k + 1)).length ≤ v.length)) →\n        (∀ w : List (Fin d),\n          (∃ i : ℕ, w = List.ofFn (fun j : Fin w.length => t (i + j.val))) ↔\n            ∃ k : ℕ, isFactorOf w (central k)) →\n        ∀ relabel : Fin d ↪ Fin b,\n          (tsum (fun n : ℕ => ((relabel (t n)).val : ℝ) / (b : ℝ) ^ (n + 1))) ≠\n            Real.exp 1 - (Int.floor (Real.exp 1) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "7babd9099cdc4153d09336618371e93d4fd870336f3e3c0cc0fa8a28073d27ff"
+  },
+  "target_id": "proposition"
+}
