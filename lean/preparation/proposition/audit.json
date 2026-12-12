@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Period two falls under the preceding corollary. Base two is allowed, with no relabeling whenever the alphabet is larger.",
+      "clause": "universal-domain",
+      "conclusion": "The exclusion is requested for every choice of these parameters and every letter-by-letter digit relabeling.",
+      "definitions": "Natural positions index the stream, and the finite ordinal type numbers the letters from zero.",
+      "dependencies": "Natural-number order and finite ordinal types in Mathlib express these domains directly.",
+      "hypotheses": "The period exceeds two and the base is at least two. The subsequent directive and language conditions impose regularity.",
+      "nonvacuity": "For each such period a cyclic directive with unit run lengths gives a standard word, and a base of the same size admits relabelings.",
+      "quantifiers": "The statement universally quantifies the period, the base and every eligible one-sided infinite word.",
+      "scope_and_credit": "Peltomäki posed the extension to periods greater than two in the first sentence after Corollary Seven dot Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first run uses entry zero, and the end of each cycle returns to entry zero with a change of letter.",
+      "clause": "cyclic-run-letters",
+      "conclusion": "The run-letter sequence repeats the whole list beginning at the initial run, as required by the definition of regularity.",
+      "definitions": "A permutation lists all distinct letters. The run letter is the entry with index equal to the run number modulo the period.",
+      "dependencies": "The encoding uses the finite permutation type and natural remainder arithmetic from Mathlib.",
+      "hypotheses": "The strict lower bound on the period guarantees that remainders are in range. The permutation enforces distinct letters.",
+      "nonvacuity": "The identity permutation gives the canonical order, and every other ordering is represented by a permutation.",
+      "quantifiers": "The permutation ranges over every alphabet ordering, and the cyclic letter rule applies at every natural run index.",
+      "scope_and_credit": "Definition Three dot Four on page seven prescribes the distinct letters and the purely periodic sequence of run letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first run starts at zero. Unit length is allowed, and the endpoint of a run begins the following run.",
+      "clause": "positive-directive-runs",
+      "conclusion": "The run intervals partition the natural positions because consecutive starts strictly increase without bound.",
+      "definitions": "The start of each run is the sum of previous lengths, and its positions all carry the designated cyclic letter.",
+      "dependencies": "Natural recursion and addition implement the run starts. The target imposes no boundedness condition on lengths.",
+      "hypotheses": "Each length is strictly positive and neighboring run letters differ, so these are maximal constant runs.",
+      "nonvacuity": "For any admissible order and positive lengths, the disjoint run intervals determine a directive at every natural position.",
+      "quantifiers": "The target ranges over all run-length sequences and directives, and the rule applies to every position inside every run.",
+      "scope_and_credit": "The run encoding follows Peltomäki’s equation Two in subsection Three dot One, using the cycle from Definition Three dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first closure has length one, and every later closure grows by at least one because the new input prefix appends one letter.",
+      "clause": "shortest-palindromic-closure",
+      "conclusion": "The clauses define the successive shortest right palindromic closures, whose nested prefixes determine the standard infinite word.",
+      "definitions": "Being fixed by reversal expresses that a list is a palindrome. A list has the required prefix if it equals that prefix followed by a tail.",
+      "dependencies": "Finite list append, reversal and natural length express the closure directly in the Mathlib environment.",
+      "hypotheses": "The sequence starts at the empty list. Each new list extends the old one by the prescribed letter as a prefix and has minimal palindromic length.",
+      "nonvacuity": "A finite prefix followed by its reverse supplies a candidate. A shortest palindrome exists and is determined by its prefix and length.",
+      "quantifiers": "Every central-word step is constrained, and the length comparison ranges over every finite palindromic extension of the input prefix.",
+      "scope_and_credit": "The construction is in Section Three on pages four and five, with the paper’s one-based indices shifted down by one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty factor is present on both sides, and the starting position of a stream factor may be zero or positive.",
+      "clause": "finite-factor-language",
+      "conclusion": "Every central factor occurs in the standard limit, and every factor of that limit lies in a sufficiently long central prefix.",
+      "definitions": "A stream factor is a list of contiguous letters. A factor of a finite word lies between an arbitrary preceding and following list.",
+      "dependencies": "Finite indexing and list append give contiguous factors in the common Mathlib environment.",
+      "hypotheses": "The nested central prefixes grow without bound. The biconditional requires both directions of the factor-membership comparison.",
+      "nonvacuity": "The standard limit supplies one stream with this language, and the target includes every other stream with the same language.",
+      "quantifiers": "For every finite list the target asks about occurrence at any stream position and occurrence in any central prefix.",
+      "scope_and_credit": "Section Three defines an episturmian word of the given directive by equality with the finite factor language of the standard word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal alphabet sizes the embeddings are permutations. A larger base permits image subsets, and a smaller one has no embedding.",
+      "clause": "digit-isomorphism",
+      "conclusion": "Relabeling by embeddings realizes the word isomorphisms onto the actually used digits in the antecedent of the conjecture.",
+      "definitions": "A function embedding assigns distinct digits to distinct letters and induces a bijection onto its image.",
+      "dependencies": "The finite-type embedding expresses injectivity and the value of a finite ordinal supplies the digit.",
+      "hypotheses": "Every letter appears in the directive and a central prefix, hence in the tested word by equality of factor languages.",
+      "nonvacuity": "When the base is at least the period, sending each letter to the digit with the same ordinal number gives an embedding.",
+      "quantifiers": "The last universal quantifier ranges over every embedding of the word alphabet in the digit alphabet.",
+      "scope_and_credit": "The isomorphism wording comes from Corollary Seven dot Nine and is inherited by the conjecture in the following sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Leading zeros are allowed and the first exponent is one. The two-expansion ambiguity from eventual maximal digits can occur only for rational values.",
+      "clause": "fractional-value-exclusion",
+      "conclusion": "The target states inequality with the fractional part of Euler’s number. Irrationality ensures that this fractional part has a unique positional expansion.",
+      "definitions": "The series divides each assigned digit by the base to the successor of its position. The comparison value is Euler’s number minus its integer floor.",
+      "dependencies": "Mathlib supplies the real exponential, integer floor and infinite sum. Standard positional arithmetic connects the sum to the digit word.",
+      "hypotheses": "The base bound and the digit bound dominate the absolute values of the terms by a summable geometric series.",
+      "nonvacuity": "For every allowed base and embedding the series is convergent and defines the positional value of the resulting digit word.",
+      "quantifiers": "For each embedding the real series ranges over all natural positions and the first position has reciprocal-base weight.",
+      "scope_and_credit": "Definition Seven dot Two gives the positional value. Peltomäki’s conjecture extends the exclusion to all partial quotients in the allowed periods.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d8328b5bd5cfb0a010c9434590f1b4297a10fd7a4fafa5cc9313b79a342e9b8b",
+  "repository": "lean4human/L4H-20261212-002537-7744-EulerNumberDigitsExcludeRegularEpisturmianWords",
+  "reviewer_operation": "site-review-Qj3vU2PFxg-JVvyYcTOxFKUfJNImEfcZ4VMfcwwzczA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit traces the conjecture’s antecedent to Corollary Seven dot Nine and checks the strict period bound, all integer bases, the cyclic order, every positive run length, the standard-word construction and equality of factor languages. It checks all digit isomorphisms through embeddings and the universal inequality for the convergent positional series. These obligations cover the full statement, including regular words with eventual partial quotients at most two.",
+  "source_digest": "0cc878fb084f292b25bfc74d412d23b4f9b1cedb793527ac04cb017db632bc8d",
+  "target_id": "proposition"
+}
