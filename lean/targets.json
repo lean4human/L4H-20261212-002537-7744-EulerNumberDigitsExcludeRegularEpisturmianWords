@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-002537-7744-EulerNumberDigitsExcludeRegularEpisturmianWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Peltomäki conjectures that for every integer $d>2$, every regular episturmian word $t=t_0t_1\\cdots$ of period $d$, and every integer base $b\\ge 2$, the digit word after the radix point in the base-$b$ expansion of $e=\\exp(1)$ differs from every letter-by-letter relabeling of $t$ by distinct digits.\n\nEquivalently, with $A=\\{0,\\ldots,d-1\\}$ as the alphabet of $t$, prove or disprove that every injection $\\varphi:A\\to\\{0,\\ldots,b-1\\}$ satisfies\n\n$$\\sum_{n=0}^{\\infty}\\frac{\\varphi(t_n)}{b^{n+1}}\\ne e-\\lfloor e\\rfloor.$$",
+          "title": "Fractional digits of Euler’s number and regular episturmian words of period greater than two",
+          "value": "The conjecture asks whether the fractional digits of Euler’s number in any integer base can have the word structure imposed by a regular episturmian directive word of period greater than two."
+        },
+        "zh": {
+          "statement": "Peltomäki 猜想，对每个整数 $d>2$、每个周期为 $d$ 的规则上斯图姆词 $t=t_0t_1\\cdots$，以及每个整数基数 $b\\ge 2$，自然常数 $e=\\exp(1)$ 在 $b$ 进制下小数点后的数字词，都不同于将 $t$ 的各字母逐一替换为互异数字所得的词。\n\n等价地，取 $A=\\{0,\\ldots,d-1\\}$ 为 $t$ 的字母表。证明或否证每个单射 $\\varphi:A\\to\\{0,\\ldots,b-1\\}$ 都满足\n\n$$\\sum_{n=0}^{\\infty}\\frac{\\varphi(t_n)}{b^{n+1}}\\ne e-\\lfloor e\\rfloor.$$",
+          "title": "自然常数的小数部分数字词与周期大于二的规则上斯图姆词",
+          "value": "这一猜想考察自然常数在整数进位制下的小数部分能否具有周期大于二的规则指令词所规定的上斯图姆词结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "Section Seven, page forty-five, first sentence immediately after Corollary Seven dot Nine",
+        "path": "README.md",
+        "prior_credit": "Jarkko Peltomäki posed the conjecture and proved the exclusion for period two or when infinitely many partial quotients are at least three. His argument uses the irrationality exponent of Euler’s number, which he cites from the proof of Corollary Two in Boris Adamczewski’s work on integer-base expansions of exponential periods.",
+        "revision": "12f14fdc09f2c69a419634f25ec75b6afc04e000",
+        "sha256": "0cc878fb084f292b25bfc74d412d23b4f9b1cedb793527ac04cb017db632bc8d"
+      },
+      "state": "preparing",
+      "target_digest": "7babd9099cdc4153d09336618371e93d4fd870336f3e3c0cc0fa8a28073d27ff"
+    }
+  }
 }
