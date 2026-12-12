@@ -24,6 +24,30 @@
           "value": "这一猜想考察自然常数在整数进位制下的小数部分能否具有周期大于二的规则指令词所规定的上斯图姆词结构。"
         }
       },
+      "review": {
+        "boundary_cases": "Period two is covered by the corollary. Smaller bases may have too few digits for an embedding. The first digit may be zero and a run may have unit length.",
+        "correspondence": {
+          "conclusion": "No injective digit assignment to the word gives a positional value equal to the fractional part of Euler’s number, for any permitted period and base.",
+          "correspondence": "The infinite words, central prefixes and runs are indexed from zero. Finite ordinals number the period letters. Injections preserve equality and difference of letters, and the convergent positional sum gives the fractional value.",
+          "definitions": "Section Three gives shortest right palindromic closure, equality of factor languages, and the run encoding. Definition Three dot Four gives the purely periodic order of the distinct run letters. Definition Seven dot Two gives the positional value of a digit stream.",
+          "hypotheses": "The period exceeds two, the base is at least two, and the word has a regular directive of the nominated period. All positive run lengths and all compatible words are represented.",
+          "reviewer": "site-review-Qj3vU2PFxg-JVvyYcTOxFKUfJNImEfcZ4VMfcwwzczA",
+          "scope": "The conjecture fixes Euler’s number and allows all regular directives of period greater than two. The paper addresses badly approximable numbers and bounds on irrationality exponents in separate passages.",
+          "source_statement": "The first sentence following Corollary Seven dot Nine conjectures that the digit-word exclusion holds for every regular episturmian word of period greater than two. The corollary supplies the comparison with Euler’s number and the universal quantifier on integer bases."
+        },
+        "dependencies": "The target imports Mathlib for lists, finite ordinals, embeddings, exponential, floor and infinite series. The source correspondence uses the paper’s definitions and uniqueness of an irrational positional expansion.",
+        "domains": "Periods and bases are natural numbers under positive lower bounds. Finite ordinals give letters and digits, finite lists give factors and central prefixes, and positional values are real numbers.",
+        "evidence": {
+          "audit_sha256": "79930649ea4ab162bcd6edfb8aef6fa6c7d10874099de9b56b5e2656dc50d7b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d8328b5bd5cfb0a010c9434590f1b4297a10fd7a4fafa5cc9313b79a342e9b8b"
+        },
+        "nonvacuity": "Positive run lengths and a permutation define a directive stream whose standard word supplies a compatible word. Every base at least as large as the period admits digit embeddings.",
+        "preparer": "site-publication-12f14fdc09f2c69a419634f25ec75b6afc04e000",
+        "reviewer": "site-review-Qj3vU2PFxg-JVvyYcTOxFKUfJNImEfcZ4VMfcwwzczA",
+        "source_sha256": "0cc878fb084f292b25bfc74d412d23b4f9b1cedb793527ac04cb017db632bc8d",
+        "target_digest": "7babd9099cdc4153d09336618371e93d4fd870336f3e3c0cc0fa8a28073d27ff"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "12f14fdc09f2c69a419634f25ec75b6afc04e000",
         "sha256": "0cc878fb084f292b25bfc74d412d23b4f9b1cedb793527ac04cb017db632bc8d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7babd9099cdc4153d09336618371e93d4fd870336f3e3c0cc0fa8a28073d27ff"
     }
   }
